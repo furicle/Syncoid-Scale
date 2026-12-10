@@ -227,7 +227,9 @@ echo
 echo "-- Adding executable flag apt utilities if required"
 if [[ ! -x /bin/apt ]]; then
   for program in "${APT_PROGRAMS[@]}"; do
-    /usr/bin/chmod -c +x "/bin/${program}"
+    if [[ -f "/bin/${program}" ]]; then
+      /usr/bin/chmod -c +x "/bin/${program}"
+    fi
   done
 fi
 
