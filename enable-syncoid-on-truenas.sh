@@ -246,7 +246,22 @@ fi
 echo
 echo "-- Getting apt release name"
 echo
-CODENAME="$(lsb_release -cs)"
+CODENAME=""
+VERSIONNUMBER=$(grep -o -m1 -E '^[[:digit:]]+' /etc/debian_version)
+case $VERSIONNUMBER in
+  12)
+    CODENAME="bookworm"
+    ;;
+  13)
+    CODENAME="trixie"
+    ;;
+  14)
+    CODENAME="forky"
+    ;;
+  15)
+    CODENAME="duke"
+    ;;
+esac
 if [ -z "$CODENAME" ] ; then
     echo "   Error - couldn't determine debian codename";
     exit 4;
