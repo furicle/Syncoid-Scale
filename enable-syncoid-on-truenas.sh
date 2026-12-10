@@ -172,6 +172,15 @@ else
   ) || exit 3
 fi
 
+# Check if current folder is writable
+echo
+echo "-- Checking if current folder is writable"
+if ! [ -w "$PWD" ]; then
+  echo "    Cannot write new sanoid download to $PWD"
+  echo "    cd to true nas admin home or temp and re-run"
+  exit 1
+fi
+
 # Check if all sanoid files available
 echo
 echo "-- Finding required sanoid files "
