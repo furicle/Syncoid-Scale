@@ -304,6 +304,11 @@ if [[ -f "${APT_SOURCES_PATH}/${APT_SOURCES_FILE}-prev" ]]; then
   mv -v "${APT_SOURCES_PATH}/${APT_SOURCES_FILE}-prev" "${APT_SOURCES_PATH}/${APT_SOURCES_FILE}"
 fi
 
+# Clean up removed repo
+echo
+echo "-- Updating repositories"
+/bin/apt-get update
+
 # Make sure scripts are executable
 echo
 echo "-- Setting scripts as executable"
